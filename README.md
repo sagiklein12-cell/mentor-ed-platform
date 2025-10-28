@@ -1,2 +1,77 @@
-# mentor-ed-platform
-Mentor Ed – AI-powered academic mentoring platform that provides personalized guidance, literature reviews, and automatic presentation generation for students.
+# MentorEd – CampusMentor MVP
+
+MentorEd (CampusMentor) הוא MVP לחיבור בין סטודנטים צעירים לחונכים מנוסים מאותו מוסד אקדמי. הפרויקט בנוי על Next.js עם TailwindCSS ומספק טפסי הרשמה, תצוגת חונכים, תיאום מפגשים, משובים ולוח ניהול בסיסי.
+
+## 🚀 תכונות מרכזיות
+
+- **טפסי הרשמה לחונכים ולמונחים** – שמירת נתונים ב-Airtable והפעלת זרימות אוטומציה ב-n8n.
+- **פרופילי חונכים בולטים** – שליפת חונכים מאושרים או נתוני דמה להדגמה מהירה.
+- **מנגנון התאמה** – קריאות Webhook ל-n8n הן מהטפסים והן מלוח הניהול.
+- **משוב לאחר מפגש** – טופס שמזין נתונים לטבלת Feedback ב-Airtable.
+- **לוח ניהול** – צפייה בחונכים/מונחים, עדכון סטטוסים והפעלת התאמות בלחיצת כפתור.
+- **עיצוב RTL מלא** – מותאם לעברית, רספונסיבי ונוח לשימוש במובייל.
+
+## 🧰 טכנולוגיות
+
+- [Next.js 14](https://nextjs.org/) (App Router)
+- [React 18](https://react.dev/)
+- [TailwindCSS 3](https://tailwindcss.com/)
+- Airtable API
+- n8n Automations
+
+## ⚙️ הגדרת סביבת פיתוח
+
+```bash
+npm install
+npm run dev
+```
+
+השרת יפעל בברירת מחדל על `http://localhost:3000`.
+
+> **הערה:** במידה והתקנת התלויות נכשלת עקב מגבלות רשת, ניתן עדיין לצפות בקוד ולהריץ אותו בסביבה עם גישה ל-npm.
+
+## 🔑 משתני סביבה
+
+צרו קובץ `.env.local` על בסיס הדוגמה המצורפת:
+
+```
+AIRTABLE_API_KEY=keyXXXX
+AIRTABLE_BASE_ID=appXXXX
+AIRTABLE_MENTORS_TABLE=Mentors
+AIRTABLE_MENTEES_TABLE=Mentees
+AIRTABLE_FEEDBACK_TABLE=Feedback
+N8N_MATCH_WEBHOOK=https://n8n.example.com/webhook/match
+ADMIN_DASHBOARD_KEY=super-secret
+```
+
+## 📡 אינטגרציות
+
+- **Airtable** – כל הטפסים שומרים נתונים לטבלאות מוגדרות מראש. ניתן להרחיב את המיפוי לפי הצורך.
+- **n8n** – כל בקשת חונכות שולחת Webhook שמאפשר התאמות אוטומטיות. לוח הניהול מאפשר הפעלה חוזרת וידנית.
+- **Calendly** – חונכים יכולים לספק קישור ישיר לתיאום מפגשים.
+
+## 🔒 לוח ניהול
+
+גשו לכתובת `/admin?key=ADMIN_DASHBOARD_KEY`. הקוד מוצלב בצד השרת, והמסך יציג סטטיסטיקות, רשימות חונכים/מונחים ופעולות מהירות (אישור, דחייה, שליחת התאמה).
+
+## 🧭 מבנה ספריות עיקרי
+
+```
+app/
+├── page.tsx              # דף הבית והטפסים
+├── admin/                # לוח ניהול וקומפוננטות
+└── api/                  # מסלולי API ל-Airtable, n8n והניהול
+components/               # טפסים, כרטיסי חונכים וקומפוננטות עיצוב
+lib/                      # קונפיגורציה, אינטגרציות ו-helpers
+```
+
+## 📈 מדדי הצלחה למעקב
+
+- 100+ משתמשים בתוך שבועיים.
+- 30 התאמות פעילות בין חונכים למונחים.
+- ציון שביעות רצון ≥ 4/5 ב-70% מהמפגשים.
+- 20% מהמשתמשים מוכנים לשלם על גרסה מתקדמת.
+
+## 📄 רישוי
+
+הקוד מופץ לשימוש MVP בלבד. ניתן להתאים ולהרחיב בהתאם לצרכי הצוות.
